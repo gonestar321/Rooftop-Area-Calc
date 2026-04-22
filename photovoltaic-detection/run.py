@@ -17,7 +17,11 @@ from process_data.import_test import *
 from plots.plots import *
 
 if __name__ ==  '__main__':
-    device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if torch.cuda.is_available():
+        device = torch.device('cuda')
+    else:
+        device = torch.device('cpu')
+    print(f"Using device: {device}")
     seed_torch() # For reproducibility we set the seed with a seed_torch() method that set the seed in numpy and pytorch
 
     folder_path_train_image = 'data/all/train/images'
@@ -44,7 +48,7 @@ if __name__ ==  '__main__':
 
     # Init training parameters
     num_epochs = (600)
-    loss_function = torch.nn.BCEWithLogitsLoss(weight=torch.FloatTensor([4]).cuda())
+    loss_function = torch.nn.BCEWithLogitsLoss(weight=torch.FloatTensor([4]).to(device))
     model = UNet(3,1,False).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.1)
     # We opted for the linear scheduler. For example, every 60 epochs the learning rate is multiplied by 0.8.
