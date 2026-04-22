@@ -132,3 +132,9 @@ dmypy.json
 **/data
 model/best_model02122020.pt
 *.pt
+
+# Documentation and references (keep locally, don't push)
+documents/
+reference/
+README.md
+LICENSE
